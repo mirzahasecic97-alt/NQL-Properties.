@@ -1,0 +1,23 @@
+/* The new look laid over the pages that kept their old layout: readable labels, one green, no tiny capitals. */
+.older-h1{font:300 clamp(44px,8vw,88px)/1.02 var(--serif);color:var(--ink);margin:0}
+.older-mid{text-align:center;padding:48px 20px 0}
+body [class*="tracking-["]:not(h1):not(h2),body [class*="tracking-luxe"],body [class*="tracking-wide"]{letter-spacing:0!important;text-transform:none!important}
+body [class*="text-[9px]"],body [class*="text-[10px]"],body [class*="text-[11px]"],body .text-xs{font-size:15px!important;line-height:1.45!important}
+body h1.font-serif{font-size:clamp(42px,7vw,80px)!important;line-height:1.04!important;font-weight:300!important}
+body h2.font-serif{font-size:clamp(32px,4.4vw,54px)!important;line-height:1.1!important;font-weight:300!important}
+body .text-gray-300,body .text-gray-400,body .text-gray-500{color:#5b625f!important}
+body .bg-black .text-gray-300,body .bg-black .text-gray-400{color:#d5dedb!important}
+body .font-light{font-weight:400!important}
+body .bg-black,body .bg-brand-ink{background-color:var(--green)!important}
+body .text-brand-gold{color:var(--green)!important}
+body .bg-brand-ink .text-brand-gold,body .bg-black .text-brand-gold,body .q-dark .text-brand-gold{color:#e3c98d!important}
+body .bg-brand-gold{background-color:var(--green)!important;color:#fff!important}
+body .bg-brand-gold.h-px,body .w-10.bg-brand-gold,body .w-16.bg-brand-gold,body .w-12.bg-brand-gold{display:none!important}
+body .bg-white .text-brand-gold{color:var(--green)!important}
+body .bg-black .bg-brand-gold,body .bg-brand-ink .bg-brand-gold{background-color:#fff!important;color:var(--ink)!important}
+body .bg-white .bg-brand-gold{background-color:var(--green)!important;color:#fff!important}
+body h1.font-serif{margin-bottom:.28em!important}
+body h2.font-serif{margin-bottom:.4em}
+body h2[class*="text-[10px]"]{letter-spacing:0!important;text-transform:none!important}
+body .text-right .font-serif,body .text-right.font-serif{white-space:nowrap}
+.older-mid{padding-bottom:40px}

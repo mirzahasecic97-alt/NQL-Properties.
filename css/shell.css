@@ -1,0 +1,55 @@
+/* Header, menu and footer. Shared by every page, so every class starts with q-. */
+@font-face{font-family:"The Seasons";src:url(/fonts/TheSeasons-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"The Seasons";src:url(/fonts/TheSeasons-LightItalic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"The Seasons";src:url(/fonts/TheSeasons-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(/fonts/lato-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Lato;src:url(/fonts/lato-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(/fonts/lato-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--green:#0b3a33;--deep:#072722;--ink:#121512;--soft:#5b635e;--line:#d9dedb;--gold:#c5a059;--serif:"The Seasons","Playfair Display",Georgia,serif;--sans:Lato,-apple-system,"Segoe UI",sans-serif;--pad:clamp(20px,5vw,72px)}
+.q-head{position:sticky;top:0;z-index:60;background:#fff;color:var(--ink);font-family:var(--sans)}
+.q-bar{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 var(--pad);gap:24px}
+.q-over{position:absolute;left:0;right:0;background:none;color:#fff}
+.q-logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font:400 19px/1 var(--serif);white-space:nowrap}
+.q-logo svg{width:38px;height:auto;display:block}
+.q-links{display:none;gap:clamp(18px,2.2vw,36px)}
+.q-links a,.q-login{color:inherit;text-decoration:none;font-size:15px;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .3s}
+.q-links a:hover,.q-links a[aria-current]{background-size:100% 1px}
+.q-right{display:flex;align-items:center;gap:6px}
+.q-login{display:none;margin-left:20px}
+.q-wa{display:flex;align-items:center;gap:8px;height:44px;padding:0 10px;color:inherit;text-decoration:none;font-size:15px}
+.q-wa svg{width:22px;height:22px}
+.q-menu{width:48px;height:48px;margin-right:-12px;background:none;border:0;color:inherit;cursor:pointer;padding:12px}
+.q-menu i{display:block;height:1.5px;background:currentColor;margin:7px 0;transition:transform .3s}
+.q-sheet{position:fixed;inset:0;z-index:90;background:var(--green);color:#fff;font-family:var(--sans);display:flex;flex-direction:column;padding:0 var(--pad) 28px;overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.q-sheet.on{visibility:visible;opacity:1}
+.q-sheet .q-bar{padding:0;flex:none}
+.q-sheet .q-menu i:first-child{transform:translateY(4.25px) rotate(45deg)}.q-sheet .q-menu i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+.q-big{margin:auto 0;padding:20px 0;display:grid}
+.q-big a{font:300 clamp(36px,10.5vw,60px)/1.22 var(--serif);color:#fff;text-decoration:none}
+.q-big a:hover{color:var(--gold)}
+.q-small{display:flex;flex-wrap:wrap;gap:4px 24px}
+.q-small a{color:#dfe8e5;font-size:16px;text-decoration:none;padding:10px 0}
+@media(min-width:1000px){.q-links{display:flex}.q-login{display:block}.q-head .q-menu{display:none}.q-bar{height:84px}}
+.q-foot{background:var(--deep);color:#dfe8e5;font:400 16px/1.6 var(--sans);padding:clamp(56px,9vw,110px) var(--pad) 32px}
+.q-foot *{box-sizing:border-box}
+.q-foot a{color:inherit;text-decoration:none}.q-foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.q-ftop{display:grid;gap:48px}
+.q-foot h2{font:300 clamp(34px,5vw,58px)/1.08 var(--serif);color:#fff;margin:0 0 18px;max-width:12em}
+.q-fcontact{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:18px}.q-fcontact a{padding:9px 0;color:#fff}
+.q-note{display:grid;gap:4px;max-width:560px}
+.q-note input:not([type=hidden]),.q-note textarea{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.35);color:#fff;font:400 17px/1.4 var(--sans);padding:14px 0;border-radius:0;outline-offset:4px}
+.q-note ::placeholder{color:#b9c9c4;opacity:1}.q-note input:focus,.q-note textarea:focus{border-color:var(--gold);outline:none}
+.q-note button{justify-self:start;margin-top:18px;background:#fff;color:var(--ink);border:0;font:400 16px var(--sans);padding:15px 28px;cursor:pointer}
+.q-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.q-cols{display:grid;grid-template-columns:1fr 1fr;gap:36px 24px;margin:clamp(56px,8vw,96px) 0 56px}
+.q-cols b{display:block;color:#fff;font:400 20px/1.3 var(--serif);margin-bottom:10px}
+.q-cols a{display:block;padding:6px 0}
+.q-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px;font-size:15px;color:#b9c9c4}
+.q-end span a{margin-right:20px}
+@media(min-width:900px){.q-ftop{grid-template-columns:1.1fr 1fr}.q-cols{grid-template-columns:repeat(4,1fr)}}
+.q-trap{display:none!important}
+.q-head a:focus-visible,.q-foot a:focus-visible,.q-sheet a:focus-visible,button:focus-visible,.q-foot button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* Cookie question: small, at the top on phones so it never covers the dial. */
+#nql-consent{border:0!important}
+#nql-consent button{background:#fff!important;color:#121512!important;border:1px solid #121512!important;font:400 14px/1 Lato,sans-serif!important;letter-spacing:0!important;text-transform:none!important;min-height:44px}
+@media (max-width:759px){#nql-consent{top:76px!important;bottom:auto!important;padding:14px 16px!important}}

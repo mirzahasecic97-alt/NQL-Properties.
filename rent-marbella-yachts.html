@@ -46,48 +46,11 @@
       .glass-nav #mobile-menu .text-white\/40 { color: rgba(255, 255, 255, 0.4); }
       .glass-nav .shadow-2xl { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12); }
     </style>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&display=swap"
       rel="stylesheet"
     />
 
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            // One quieter type scale for the whole site. The large sizes come
-            // down about a fifth so headlines sit in proportion to the page;
-            // body sizes are untouched.
-            fontSize: {
-              "3xl": ["1.625rem", { lineHeight: "1.2" }],
-              "4xl": ["1.875rem", { lineHeight: "1.15" }],
-              "5xl": ["2.375rem", { lineHeight: "1.1" }],
-              "6xl": ["2.875rem", { lineHeight: "1.05" }],
-              "7xl": ["3.5rem", { lineHeight: "1" }],
-            },
-            fontFamily: {
-              serif: ['"The Seasons"', '"Playfair Display"', "serif"],
-              sans: ['"Lato"', "sans-serif"],
-            },
-            colors: {
-              "brand-ink": "#111111",
-              "brand-cream": "#F6F1E6",
-              "brand-stone": "#E7E0D4",
-              "brand-gold": "#C5A059",
-              "brand-gold-soft": "#D9C08A",
-            },
-            transitionDuration: {
-              2000: "2000ms",
-            },
-            letterSpacing: {
-              luxe: "0.28em",
-              luxeWide: "0.40em",
-            },
-          },
-        },
-      };
-    </script>
 
     <style>
       ::-webkit-scrollbar {
@@ -158,133 +121,24 @@
   
       <script src="/js/consent-pixel.js" defer></script>
       <script src="/js/source.js" defer></script>
+<script src="/js/site.js?v=20261228" defer></script><link rel="stylesheet" href="/css/older.css">
+<link rel="stylesheet" href="/css/shell.css?v=20261228">
+<link rel="stylesheet" href="/css/older-skin.css">
 </head>
 
   <body
     class="font-sans text-brand-ink antialiased overflow-x-hidden bg-white relative"
   >
-    <header class="glass-nav sticky top-0 z-50 w-full bg-white/70 backdrop-blur-xl border-b border-black/5 supports-[backdrop-filter]:bg-white/55">
-      <nav class="relative w-full z-40 pt-6 pb-6 px-6">
-        <div
-          class="max-w-[1600px] mx-auto flex items-center justify-between relative"
-        >
-          <a
-            href="index.html"
-            class="block transition-opacity duration-300 hover:opacity-85 z-50 relative"
-          >
-            <span class="block font-serif text-white text-base md:text-lg uppercase tracking-[0.04em] whitespace-nowrap">NQL Group</span>
-          </a>
+    <header class="q-head"><div class="q-bar">
+<a class="q-logo" href="/" aria-label="NQL Group, front page"><svg viewBox="0 0 1383 707" aria-hidden="true"><image href="/gallery/swirl-ink.png" width="1383" height="707"/></svg>NQL Group</a>
+<nav class="q-links" aria-label="Main"><a href="/destinations">Destinations</a><a href="/properties">Residences</a><a href="/experiences">Experiences</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<div class="q-right"><a class="q-wa" href="https://wa.me/3548572319" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.4 19.2L4 20z"/><path d="M9.5 9.2c.1-.4.3-.5.6-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .4-.2.6-.5.7-.7.2-1.6.1-2.7-.5a9 9 0 0 1-3.5-3.5c-.6-1.1-.7-2-.5-2.7z"/></svg><span>WhatsApp</span></a><a class="q-login" href="/crm">Login</a><button class="q-menu" data-menu aria-label="Open the menu"><i></i><i></i></button></div>
+</div></header>
+<div class="q-sheet" role="dialog" aria-label="Menu" inert><div class="q-bar"><a class="q-logo" href="/"><svg viewBox="0 0 1383 707" aria-hidden="true"><image href="/gallery/swirl-white.png" width="1383" height="707"/></svg>NQL Group</a><button class="q-menu" data-menu aria-label="Close the menu"><i></i><i></i></button></div>
+<nav class="q-big" aria-label="Menu"><a href="/destinations">Destinations</a><a href="/properties">Residences</a><a href="/experiences">Experiences</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<div class="q-small"><a href="https://wa.me/3548572319" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@nqlgroup.com">info@nqlgroup.com</a><a href="https://www.instagram.com/nqlgroup" target="_blank" rel="noopener">Instagram</a><a href="/winter">Winter</a><a href="/sell">Sell your property</a><a href="/crm">Login</a></div></div>
 
-          <div
-            class="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center gap-5 xl:gap-8 whitespace-nowrap text-[10px] xl:text-[11px] uppercase tracking-[0.2em] xl:tracking-luxe text-white/80"
-          >
-            <a
-              href="destinations.html"
-              class="whitespace-nowrap hover:text-white transition decoration-1 underline-offset-8 hover:underline"
-              >Destinations</a
-            >
-            <a
-              href="properties.html"
-              class="whitespace-nowrap hover:text-white transition decoration-1 underline-offset-8 hover:underline"
-              >Residences</a
-            >
-            <a
-              href="experiences.html"
-              class="text-white underline decoration-1 underline-offset-8"
-              >Experiences</a
-            >
-            <a
-              href="services.html"
-              class="whitespace-nowrap hover:text-white transition decoration-1 underline-offset-8 hover:underline"
-              >Services</a
-            >
-            <a
-              href="about.html"
-              class="whitespace-nowrap hover:text-white transition decoration-1 underline-offset-8 hover:underline"
-              >About</a
-            >
-            <a
-              href="contact.html"
-              class="whitespace-nowrap hover:text-white transition decoration-1 underline-offset-8 hover:underline"
-              >Contact</a
-            >
-          </div>
-
-
-          <div class="flex items-center gap-3 md:gap-5 z-50 relative">
-            <a href="contact.html" class="nav-cta inline-flex items-center px-4 py-2.5 md:px-5 bg-brand-gold text-[#ffffff] text-[9px] md:text-[10px] uppercase tracking-[0.28em] hover:opacity-80 transition whitespace-nowrap">Inquire now</a>
-            <div class="lg:hidden z-50 relative">
-              <button
-                onclick="toggleMenu()"
-                class="text-white focus:outline-none p-2"
-                aria-label="Open Menu"
-              >
-                <svg
-                  class="w-7 h-7"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="square"
-                    stroke-linejoin="round"
-                    stroke-width="1.5"
-                    d="M4 6h16M4 12h16M4 18h16"
-                  ></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </header>
-
-    <div
-      id="mobile-menu"
-      class="fixed inset-0 z-[60] bg-brand-ink transform -translate-y-full transition-transform duration-500 ease-in-out flex flex-col overflow-y-auto"
-    >
-      <div
-        class="flex items-center justify-between pt-8 px-6 pb-4 border-b border-white/10"
-      >
-        <a href="index.html" class="block">
-          <span class="block font-serif text-white text-base md:text-lg uppercase tracking-[0.04em] whitespace-nowrap">NQL Group</span>
-        </a>
-        <button
-          onclick="toggleMenu()"
-          class="text-white focus:outline-none p-2"
-          aria-label="Close Menu"
-        >
-          <svg
-            class="w-8 h-8 font-light"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="square"
-              stroke-linejoin="round"
-              stroke-width="1"
-              d="M6 18L18 6M6 6l12 12"
-            ></path>
-          </svg>
-        </button>
-      </div>
-
-      <div
-        class="flex-grow flex flex-col items-center justify-center gap-5 py-10 text-center"
-      >
-        <!-- The same menu as the desktop bar (Mirza, 12 Nov 2026): Destinations,
-             Residences (one link since 20 Dec 2026), the rest, and Inquire now. -->
-        <a href="destinations.html" class="text-2xl font-serif text-white hover:text-brand-gold transition duration-300">Destinations</a>
-        <a href="properties.html" class="text-2xl font-serif text-white hover:text-brand-gold transition duration-300">Residences</a>
-        <a href="experiences.html" class="text-2xl font-serif text-white hover:text-brand-gold transition duration-300">Experiences</a>
-        <a href="services.html" class="text-2xl font-serif text-white hover:text-brand-gold transition duration-300">Services</a>
-        <a href="about.html" class="text-2xl font-serif text-white hover:text-brand-gold transition duration-300">About</a>
-        <a href="contact.html" class="text-2xl font-serif text-white hover:text-brand-gold transition duration-300">Contact</a>
-        <a href="contact.html" class="mt-2 inline-flex items-center justify-center px-8 py-4 bg-brand-gold text-white text-[11px] uppercase tracking-[0.3em] hover:opacity-80 transition">Inquire now</a>
-      </div>
-
-    </div>
+    
 
     <div data-backlink class="max-w-7xl mx-auto px-6 pt-10">
       <a
@@ -433,111 +287,13 @@
       </div>
     </section>
 
-    <footer class="bg-[#0e0e0e] text-gray-300 py-24 border-t border-white/10 reveal">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-14 lg:gap-10">
-        <div class="space-y-6 lg:pr-6">
-          <a href="index.html" class="inline-block">
-            <img src="/gallery/swirl-white.png" alt="NQL Group" class="h-8 w-auto" />
-          </a>
-          <div class="text-base font-light leading-8 text-white/60">
-            <p><a href="mailto:info@nqlgroup.com" class="text-white/80 hover:text-white transition">info@nqlgroup.com</a></p>
-          </div>
-          <div class="flex items-center gap-5" data-social>
-            <a href="https://www.instagram.com/nqlgroup" target="_blank" rel="noopener" aria-label="NQL Group on Instagram" class="text-white/60 hover:text-white transition">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" /></svg>
-            </a>
-            <a href="https://wa.me/3548572319" target="_blank" rel="noopener" aria-label="Message NQL Group on WhatsApp" class="text-white/60 hover:text-white transition">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.4 19.2L4 20z" /><path d="M9.5 9.2c.1-.4.3-.5.6-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .4-.2.6-.5.7-.7.2-1.6.1-2.7-.5a9 9 0 0 1-3.5-3.5c-.6-1.1-.7-2-.5-2.7z" /></svg>
-            </a>
-            <a href="mailto:info@nqlgroup.com" aria-label="Email NQL Group" class="text-white/60 hover:text-white transition">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-            </a>
-          </div>
-        </div>
+    <footer class="q-foot"><div class="q-ftop"><div><h2>Write to us. A person answers, the same day.</h2><div class="q-fcontact"><a href="https://wa.me/3548572319" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@nqlgroup.com">info@nqlgroup.com</a><a href="https://www.instagram.com/nqlgroup" target="_blank" rel="noopener">Instagram</a></div><p style="margin:18px 0 0;max-width:32em">We speak English, Norwegian, Swedish, Danish, Icelandic and Dutch. Write in any of them.</p></div><form class="q-note" method="POST" action="/api/lead"><input type="hidden" name="_form" value="xjybjroq"><input type="hidden" name="_next" value="/success"><input type="hidden" name="_subject" value="New footer enquiry - NQL Group"><input class="q-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="q-two"><input name="first_name" required placeholder="Name" aria-label="Name" autocomplete="given-name"><input name="last_name" placeholder="Surname" aria-label="Surname" autocomplete="family-name"></div>
+<input type="email" name="email" required placeholder="Email" aria-label="Email" autocomplete="email"><textarea name="message" required rows="2" placeholder="Message" aria-label="Message"></textarea><button type="submit">Send</button></form></div>
+<div class="q-cols"><div><b>Destinations</b><a href="/destinations#usa-canada">USA & Canada</a><a href="/destinations#caribbean">Caribbean</a><a href="/destinations#europe">Europe</a><a href="/destinations#latin-america">Latin America</a><a href="/destinations#asia-africa-oceania">Asia, Africa & Oceania</a><a href="/destinations#private-islands">Private Islands</a><a href="/destinations">All 148 places</a></div><div><b>Residences</b><a href="/properties">Homes for sale</a><a href="/investment-projects">Investment opportunities</a><a href="/sell">Sell your property</a><a href="/how-to-buy">How to buy</a></div><div><b>Rentals</b><a href="/destinations">Villas</a><a href="/winter">Winter in the mountains</a><a href="/contact?about=yachts">Yachts</a><a href="/private-jets">Private jets</a></div><div><b>Company</b><a href="/experiences">Experiences</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/crm">Login</a></div></div>
+<div class="q-end"><span>© 2026 NQL Group</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/privacy#cookies">Cookies</a></span></div></footer>
 
-        <div>
-          <h4 class="text-base text-white mb-6"><a href="destinations.html" class="hover:text-brand-gold transition">Destinations</a></h4>
-          <ul class="space-y-4 text-base font-light text-white/60">
-            <li><a href="destinations.html#usa-canada" class="hover:text-white transition">USA &amp; Canada</a></li>
-            <li><a href="destinations.html#caribbean" class="hover:text-white transition">Caribbean</a></li>
-            <li><a href="destinations.html#europe" class="hover:text-white transition">Europe</a></li>
-            <li><a href="destinations.html#latin-america" class="hover:text-white transition">Latin America</a></li>
-            <li><a href="destinations.html#asia-africa-oceania" class="hover:text-white transition">Asia, Africa &amp; Oceania</a></li>
-            <li><a href="destinations.html#private-islands" class="hover:text-white transition">Private islands</a></li>
-            <li><a href="destinations.html" class="hover:text-white transition text-white/80">All 148 destinations</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-base text-white mb-6">Residences</h4>
-          <ul class="space-y-4 text-base font-light text-white/60">
-            <li><a href="properties.html" class="hover:text-white transition">Properties</a></li>
-            <li><a href="investment-projects.html" class="hover:text-white transition">Investment opportunities</a></li>
-            <li><a href="sell.html" class="hover:text-white transition">Sell your property</a></li>
-            <li><a href="how-to-buy.html" class="hover:text-white transition">How to buy</a></li>
-          </ul>
-          <h4 class="text-base text-white mb-6 mt-10">Rentals</h4>
-          <ul class="space-y-4 text-base font-light text-white/60">
-            <li><a href="destinations.html" class="hover:text-white transition">Villas</a></li>
-            <li><a href="winter.html" class="hover:text-white transition">Winter in the mountains</a></li>
-            <li><a href="contact.html?about=yachts" class="hover:text-white transition">Yachts</a></li>
-            <li><a href="experiences.html" class="hover:text-white transition">Experiences</a></li>
-            <li><a href="private-jets.html" class="hover:text-white transition">Private jets</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-base text-white mb-6">Company</h4>
-          <ul class="space-y-4 text-base font-light text-white/60">
-            <li><a href="experiences.html" class="hover:text-white transition">Experiences</a></li>
-            <li><a href="services.html" class="hover:text-white transition">Services</a></li>
-            <li><a href="about.html" class="hover:text-white transition">About</a></li>
-            <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
-            <li><a href="privacy.html" class="hover:text-white transition">Privacy</a></li>
-            <li><a href="terms.html" class="hover:text-white transition">Terms</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-base text-white mb-6">Write to us</h4>
-          <form method="POST" action="/api/lead" class="space-y-6">
-            <input type="hidden" name="_form" value="xjybjroq" />
-            <input type="hidden" name="_next" value="/success" />
-            <input type="hidden" name="_subject" value="New footer enquiry - NQL Group" />
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true" />
-            <div class="grid grid-cols-2 gap-6">
-              <input type="text" name="first_name" required placeholder="Name" class="w-full bg-transparent border-b border-white/20 py-2.5 text-base text-white focus:outline-none focus:border-brand-gold/60 transition placeholder-white/40 font-light" />
-              <input type="text" name="last_name" placeholder="Surname" class="w-full bg-transparent border-b border-white/20 py-2.5 text-base text-white focus:outline-none focus:border-brand-gold/60 transition placeholder-white/40 font-light" />
-            </div>
-            <input type="email" name="email" required placeholder="Email" class="w-full bg-transparent border-b border-white/20 py-2.5 text-base text-white focus:outline-none focus:border-brand-gold/60 transition placeholder-white/40 font-light" />
-            <textarea name="message" required rows="2" placeholder="Message" class="w-full bg-transparent border-b border-white/20 py-2.5 text-base text-white focus:outline-none focus:border-brand-gold/60 transition placeholder-white/40 font-light"></textarea>
-            <button type="submit" class="mt-2 border border-white/40 px-8 py-3.5 text-[11px] text-white/90 uppercase tracking-[0.3em] hover:bg-white hover:text-brand-ink transition duration-500">Send</button>
-          </form>
-        </div>
-      </div>
-      <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row gap-6 justify-between items-center text-xs text-white/40">
-        <p>&copy; 2026 NQL Group</p>
-        <div class="flex space-x-6">
-          <a href="privacy.html" class="hover:text-white/70 transition">Privacy</a>
-          <a href="terms.html" class="hover:text-white/70 transition">Terms</a>
-          <a href="privacy.html#cookies" class="hover:text-white/70 transition">Cookies</a>
-        </div>
-      </div>
-    </footer>
-
-    <a
-      href="https://wa.me/3548572319"
-      target="_blank"
-      class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 inline-flex items-center gap-3 pl-4 pr-5 py-3 bg-[#111111] text-white/90 border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.25)] backdrop-blur-sm transition-all duration-500 ease-out hover:bg-[#25D366] hover:text-white hover:border-[#25D366] hover:shadow-[0_10px_30px_rgba(37,211,102,0.4)]"
-      aria-label="Contact us on WhatsApp"
-    >
-      <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
-        <path
-          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-        />
-      </svg>
-      <span class="text-[11px] uppercase tracking-[0.22em]">Contact us</span>
-    </a>
+    
 
     <script>
       // Scroll observer
@@ -582,55 +338,7 @@
          in English, and a control that looks switchable would promise a
          translation that does not exist. It states a fact about the people,
          not about the page. -->
-    <div class="fixed bottom-8 left-6 sm:left-8 z-40 print:hidden hidden sm:block">
-      <button type="button" data-langs aria-expanded="false"
-        aria-label="Languages we speak: English, Norwegian, Swedish, Danish, Icelandic and Dutch"
-        class="flex items-center gap-3 rounded-full bg-[#111111]/92 border border-white/10 backdrop-blur-sm pl-4 pr-5 h-12 text-white/80 hover:text-white hover:border-brand-gold/60 transition-all duration-500 shadow-[0_4px_20px_rgba(0,0,0,0.25)]">
-        <span class="hidden sm:inline text-[10px] font-light tracking-[0.14em] text-white/55 whitespace-nowrap">We speak</span>
-        <span class="flex items-center gap-1.5">
-          <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="English"><rect width="20" height="14" fill="#012169"/><path d="M0 0l20 14M20 0L0 14" stroke="#fff" stroke-width="3"/><path d="M0 0l20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.6"/><path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="4.6"/><path d="M10 0v14M0 7h20" stroke="#C8102E" stroke-width="2.6"/></svg>
-          <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Norwegian"><rect width="20" height="14" fill="#BA0C2F"/><path d="M0 5.5h20v3H0z" fill="#fff"/><path d="M5.5 0h3v14h-3z" fill="#fff"/><path d="M0 6.4h20v1.2H0z" fill="#00205B"/><path d="M6.4 0h1.2v14H6.4z" fill="#00205B"/></svg>
-          <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Swedish"><rect width="20" height="14" fill="#006AA7"/><path d="M0 5.5h20v3H0z" fill="#FECC02"/><path d="M5.5 0h3v14h-3z" fill="#FECC02"/></svg>
-          <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Danish"><rect width="20" height="14" fill="#C8102E"/><path d="M0 5.5h20v3H0z" fill="#fff"/><path d="M5.5 0h3v14h-3z" fill="#fff"/></svg>
-          <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Icelandic"><rect width="20" height="14" fill="#02529C"/><path d="M0 5.5h20v3H0z" fill="#fff"/><path d="M5.5 0h3v14h-3z" fill="#fff"/><path d="M0 6.4h20v1.2H0z" fill="#DC1E35"/><path d="M6.4 0h1.2v14H6.4z" fill="#DC1E35"/></svg>
-          <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Dutch"><rect width="20" height="14" fill="#21468B"/><path d="M0 0h20v9.33H0z" fill="#fff"/><path d="M0 0h20v4.67H0z" fill="#AE1C28"/></svg>
-        </span>
-      </button>
-
-      <div data-langs-panel
-        class="hidden absolute bottom-full left-0 mb-3 w-64 bg-white shadow-2xl px-6 py-6">
-        <p class="text-[10px] font-bold text-brand-gold uppercase tracking-luxe mb-4">We speak</p>
-        <ul class="space-y-3 text-sm text-gray-700 font-light">
-          <li class="flex items-center gap-3">
-            <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="English"><rect width="20" height="14" fill="#012169"/><path d="M0 0l20 14M20 0L0 14" stroke="#fff" stroke-width="3"/><path d="M0 0l20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.6"/><path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="4.6"/><path d="M10 0v14M0 7h20" stroke="#C8102E" stroke-width="2.6"/></svg>
-            <span>English</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Norwegian"><rect width="20" height="14" fill="#BA0C2F"/><path d="M0 5.5h20v3H0z" fill="#fff"/><path d="M5.5 0h3v14h-3z" fill="#fff"/><path d="M0 6.4h20v1.2H0z" fill="#00205B"/><path d="M6.4 0h1.2v14H6.4z" fill="#00205B"/></svg>
-            <span>Norwegian</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Swedish"><rect width="20" height="14" fill="#006AA7"/><path d="M0 5.5h20v3H0z" fill="#FECC02"/><path d="M5.5 0h3v14h-3z" fill="#FECC02"/></svg>
-            <span>Swedish</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Danish"><rect width="20" height="14" fill="#C8102E"/><path d="M0 5.5h20v3H0z" fill="#fff"/><path d="M5.5 0h3v14h-3z" fill="#fff"/></svg>
-            <span>Danish</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Icelandic"><rect width="20" height="14" fill="#02529C"/><path d="M0 5.5h20v3H0z" fill="#fff"/><path d="M5.5 0h3v14h-3z" fill="#fff"/><path d="M0 6.4h20v1.2H0z" fill="#DC1E35"/><path d="M6.4 0h1.2v14H6.4z" fill="#DC1E35"/></svg>
-            <span>Icelandic</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <svg class="w-6 h-[1.05rem] shrink-0 rounded-[1px] ring-1 ring-white/25" viewBox="0 0 20 14" role="img" aria-label="Dutch"><rect width="20" height="14" fill="#21468B"/><path d="M0 0h20v9.33H0z" fill="#fff"/><path d="M0 0h20v4.67H0z" fill="#AE1C28"/></svg>
-            <span>Dutch</span>
-          </li>
-        </ul>
-        <p class="text-[11px] text-gray-400 font-light leading-relaxed mt-5 pt-4 border-t border-gray-200">
-          Write to us in any of them. The website itself is in English.
-        </p>
-      </div>
-    </div>
+    
 
     <script>
       // The languages badge. The codes are readable with scripting off; only
