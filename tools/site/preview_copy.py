@@ -34,7 +34,7 @@ for f, s in text.items():
 open(os.path.join(OUT, 'js/preview-note.js'), 'w').write(NOTE)
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
 
-for d in ('fonts', 'media', 'logo'):
+for d in ('fonts', 'media'):
     shutil.copytree(d, os.path.join(OUT, d))
 for f in ('icon.svg', 'touch.png'):
     shutil.copy(f, OUT)

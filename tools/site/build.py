@@ -10,7 +10,6 @@ from urllib.parse import quote
 D=json.load(open(sys.argv[1])); HOMES=D["homes"]; PLACES=D["places"]
 esc=lambda s:html.escape(html.unescape(str(s)),quote=True)
 V="?v=20261228"
-SWIRL='<svg viewBox="11 15 159 103" fill="currentColor" aria-hidden="true"><g transform="translate(0 9) scale(1.22 .88)"><path d="M12 66 C5 30 34 6 64 8 C93 10 112 32 108 66 C102 40 86 21 62 20 C38 19 18 36 12 66 Z"/><path d="M12 66 C5 30 34 6 64 8 C93 10 112 32 108 66 C102 40 86 21 62 20 C38 19 18 36 12 66 Z" transform="rotate(180 74 65)"/></g></svg>' # the two arcs; the color follows the text
 WAI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.4 19.2L4 20z"/><path d="M9.5 9.2c.1-.4.3-.5.6-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .4-.2.6-.5.7-.7.2-1.6.1-2.7-.5a9 9 0 0 1-3.5-3.5c-.6-1.1-.7-2-.5-2.7z"/></svg>'
 L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>'
 R=L.replace("M15 4l-8 8 8 8","M9 4l8 8-8 8")
@@ -21,11 +20,11 @@ def header(here="",over=False):
     link=lambda c="":"".join(f'<a href="{u}"{" aria-current=page" if u==here else ""}>{t}</a>' for t,u in NAV)
     c="white" if over else "ink"
     return f'''<header class="q-head{' q-over' if over else ''}"><div class="q-bar">
-<a class="q-logo" href="/" aria-label="NQL Group, front page">{SWIRL}NQL Group</a>
+<a class="q-logo" href="/" aria-label="NQL Group, front page">NQL Group</a>
 <nav class="q-links" aria-label="Main">{link()}</nav>
 <div class="q-right"><a class="q-wa" href="{WA}" target="_blank" rel="noopener">{WAI}<span>WhatsApp</span></a><a class="q-login" href="/crm">Login</a><button class="q-menu" data-menu aria-label="Open the menu"><i></i><i></i></button></div>
 </div></header>
-<div class="q-sheet" role="dialog" aria-label="Menu" inert><div class="q-bar"><a class="q-logo" href="/">{SWIRL}NQL Group</a><button class="q-menu" data-menu aria-label="Close the menu"><i></i><i></i></button></div>
+<div class="q-sheet" role="dialog" aria-label="Menu" inert><div class="q-bar"><a class="q-logo" href="/">NQL Group</a><button class="q-menu" data-menu aria-label="Close the menu"><i></i><i></i></button></div>
 <nav class="q-big" aria-label="Menu">{link()}</nav>
 <div class="q-small"><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@nqlgroup.com">info@nqlgroup.com</a><a href="https://www.instagram.com/nqlgroup" target="_blank" rel="noopener">Instagram</a><a href="/winter">Winter</a><a href="/sell">Sell your property</a><a href="/crm">Login</a></div></div>'''
 
@@ -38,7 +37,7 @@ def footer(note=True):
     n=f'''<form class="q-note" method="POST" action="/api/lead">{hid("xjybjroq","New footer enquiry - NQL Group")}
 <div class="q-two"><input name="first_name" required placeholder="Name" aria-label="Name" autocomplete="given-name"><input name="last_name" placeholder="Surname" aria-label="Surname" autocomplete="family-name"></div>
 <input type="email" name="email" required placeholder="Email" aria-label="Email" autocomplete="email"><textarea name="message" required rows="2" placeholder="Message" aria-label="Message"></textarea><button type="submit">Send</button></form>'''
-    return f'''<footer class="q-foot"><div class="q-ftop"><div><h2>Write to us.<br>We'll take care of it.</h2><div class="q-fcontact"><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@nqlgroup.com">info@nqlgroup.com</a><a href="https://www.instagram.com/nqlgroup" target="_blank" rel="noopener">Instagram</a></div><p style="margin:18px 0 0;max-width:32em">We speak English, Norwegian, Swedish, Danish, Icelandic and Dutch. Write in any of them.</p></div>{n if note else ""}</div>
+    return f'''<footer class="q-foot"><div class="q-ftop"><div><img class="q-mark" src="/gallery/swirl-white.png" alt="NQL Group" width="1383" height="707" loading="lazy"><h2>Write to us.<br>We'll take care of it.</h2><div class="q-fcontact"><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@nqlgroup.com">info@nqlgroup.com</a><a href="https://www.instagram.com/nqlgroup" target="_blank" rel="noopener">Instagram</a></div><p style="margin:18px 0 0;max-width:32em">We speak English, Norwegian, Swedish, Danish, Icelandic and Dutch. Write in any of them.</p></div>{n if note else ""}</div>
 <div class="q-cols">{col("Destinations",[(r,"/destinations#"+slug(r)) for r in REG]+[("All 148 places","/destinations")])}{col("Residences",[("Homes for sale","/properties"),("Investment opportunities","/investment-projects"),("Sell your property","/sell"),("How to buy","/how-to-buy")])}{col("Rentals",[("Villas","/destinations"),("Winter in the mountains","/winter"),("Yachts","/contact?about=yachts"),("Private jets","/private-jets")])}{col("Company",[("Experiences","/experiences"),("Services","/services"),("About","/about"),("Contact","/contact"),("Login","/crm")])}</div>
 <div class="q-end"><span>© 2026 NQL Group</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/privacy#cookies">Cookies</a></span></div></footer>'''
 REG=["USA & Canada","Caribbean","Europe","Latin America","Asia, Africa & Oceania","Private Islands"]
@@ -166,7 +165,7 @@ four=lambda l,c="":f'<div class="four {c}">'+"".join(f'<div><h3>{a}</h3><p class
 # ================================================================ pages
 page("index","NQL Group | Villas, yachts, homes and the days around them","NQL Group arranges homes, villas, superyachts, private jets and experiences for clients around the world. One contact, from the first enquiry to the day you arrive.",f'''
 <section class="film"><img src="/images/hero-first-frame.jpg" alt="" fetchpriority="high"><video data-hero muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-<div class="over"><img class="mark" src="/logo/nql-mark-white.svg" alt="" width="159" height="103"><h1>Ultra-luxury super-home chartering and hospitality for high-net-worth travelers.</h1><a class="btn clear" href="/services">Explore our services</a></div></section>
+<div class="over"><img class="mark" src="/gallery/swirl-white.png" alt="" width="1383" height="707"><h1>Ultra-luxury super-home chartering and hospitality for high-net-worth travelers.</h1><a class="btn clear" href="/services">Explore our services</a></div></section>
 <section class="sec"><h2 style="max-width:15em">The home, the season, and the evenings you will talk about for years.</h2><p class="lead soft">We find the home, we rent the villa or the yacht, and we arrange the days in between. We look after you from the first message to the day you leave.</p></section>
 <section class="year" aria-label="Where to be this year"><div class="shots"><img class="on" src="/media/film/ski-t.webp" alt="" loading="lazy"></div>
 <div class="ytext"><h2><span>Where to be in</span><span data-month>December.</span></h2><p class="ev" aria-live="polite">Where to be next</p><p class="pl">We find the villa, the yacht and the people around it. One team, acting only for you.</p><a class="btn white" href="#ask" data-ask>Ask for this week</a></div>

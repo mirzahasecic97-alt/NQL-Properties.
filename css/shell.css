@@ -2,6 +2,7 @@
 @font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"The Seasons";src:url(/fonts/TheSeasons-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Lato;src:url(/fonts/lato-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Lato;src:url(/fonts/lato-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Lato;src:url(/fonts/lato-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -9,8 +10,8 @@
 .q-head{position:sticky;top:0;z-index:60;background:#fff;color:var(--ink);font-family:var(--sans)}
 .q-bar{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 var(--pad);gap:24px}
 .q-over{position:absolute;left:0;right:0;background:none;color:#fff}
-.q-logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font:400 19px/1 var(--serif);white-space:nowrap}
-.q-logo svg{width:36px;height:auto;display:block}
+.q-logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font:400 19px/1 "The Seasons","Playfair Display",Georgia,serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.q-mark{display:block;width:63px;height:auto;margin:0 0 32px}
 .q-links{display:none;gap:clamp(18px,2.2vw,36px)}
 .q-links a,.q-login{color:inherit;text-decoration:none;font-size:15px;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .3s}
 .q-links a:hover,.q-links a[aria-current]{background-size:100% 1px}
