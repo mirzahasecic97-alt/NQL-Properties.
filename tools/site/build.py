@@ -165,11 +165,13 @@ four=lambda l,c="":f'<div class="four {c}">'+"".join(f'<div><h3>{a}</h3><p class
 
 # ================================================================ pages
 page("index","NQL Group | Villas, yachts, homes and the days around them","NQL Group arranges homes, villas, superyachts, private jets and experiences for clients around the world. One contact, from the first enquiry to the day you arrive.",f'''
-<section class="year" aria-label="Where to be this year"><div class="shots"><img class="on" src="/media/film/ski-t.webp" alt="" fetchpriority="high"></div>
-<div class="ytext"><h1><span>Where to be in</span><span data-month>December.</span></h1><p class="ev" aria-live="polite">Where to be next</p><p class="pl">We find the villa, the yacht and the people around it. One team, acting only for you.</p><a class="btn white" href="#ask" data-ask>Ask for this week</a></div>
+<section class="film"><img src="/images/hero-first-frame.jpg" alt="" fetchpriority="high"><video data-hero muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<div class="over"><img class="mark" src="/gallery/swirl-white.png" alt="" width="1383" height="707"><h1>Ultra-luxury super-home chartering and hospitality for high-net-worth travelers.</h1><a class="btn clear" href="/services">Explore our services</a></div></section>
+<section class="sec"><h2 style="max-width:15em">The home, the season, and the evenings you will talk about for years.</h2><p class="lead soft">We find the home, we rent the villa or the yacht, and we arrange the days in between. You get one name and one number, from the first message to the day you leave.</p></section>
+<section class="year" aria-label="Where to be this year"><div class="shots"><img class="on" src="/media/film/ski-t.webp" alt="" loading="lazy"></div>
+<div class="ytext"><h2><span>Where to be in</span><span data-month>December.</span></h2><p class="ev" aria-live="polite">Where to be next</p><p class="pl">We find the villa, the yacht and the people around it. One team, acting only for you.</p><a class="btn white" href="#ask" data-ask>Ask for this week</a></div>
 <div class="dial" role="slider" tabindex="0" aria-label="Turn the year" aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"></div><div class="hand"></div>
 <div class="turn"><button data-step="-1" aria-label="Previous week on the calendar">{L}</button><output></output><button data-step="1" aria-label="Next week on the calendar">{R}</button></div></section>
-<section class="sec" style="padding-bottom:0"><h2 style="max-width:15em">The home, the season, and the evenings you will talk about for years.</h2><p class="lead soft">We find the home, we rent the villa or the yacht, and we arrange the days in between. You get one name and one number, from the first message to the day you leave.</p></section>
 {LETTER}
 <section style="padding-bottom:clamp(80px,12vw,168px)"><div style="padding:0 var(--pad)"><h2>The days in between.</h2><p class="lead soft">We do not sell packages. We ask what you have in mind, and then we make the calls.</p></div>{daysrail()}</section>
 <section class="full">{pic("amalfi","A terrace above the sea on the Amalfi Coast at sunset",cls="",sizes="100vw").replace('<div class="">','').replace('</div>','')}</section>

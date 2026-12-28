@@ -12,6 +12,19 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("on")) sheet.querySelector("[data-menu]").click(); });
 
+  // The film at the top loops. The still is its first frame, so the change is
+  // not seen, and it stays where a film should not load or may not play.
+  var hero = document.querySelector("video[data-hero]"), net = navigator.connection || {};
+  if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches && !net.saveData && !/^(slow-)?2g$/.test(net.effectiveType || "")) {
+    var start = function () {
+      hero.muted = true; hero.src = net.effectiveType === "3g" ? "/video/hero-small.mp4" : "/video/hero.mp4";
+      hero.addEventListener("playing", function () { hero.classList.add("on"); }, { once: true });
+      var p = hero.play(); if (p) p.catch(function () {});
+    };
+    if (document.hidden) document.addEventListener("visibilitychange", function on() { if (document.hidden) return; document.removeEventListener("visibilitychange", on); start(); });
+    else start();
+  }
+
   // A film plays once when it comes into view and rests on its last frame.
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!still && "IntersectionObserver" in window) {
@@ -28,9 +41,9 @@
 
   var wa = document.querySelector(".wabtn");
   if (wa) {
-    var form = document.querySelector("main form"), foot = document.querySelector(".q-foot");
+    var form = document.querySelector("main form"), foot = document.querySelector(".q-foot"), year = document.querySelector(".year");
     var see = function () {
-      var h = innerHeight, near = [form, foot].some(function (n) { if (!n) return false; var r = n.getBoundingClientRect(); return r.top < h - 60 && r.bottom > 60; });
+      var h = innerHeight, near = [form, foot, year].some(function (n) { if (!n) return false; var r = n.getBoundingClientRect(); return r.top < h - 60 && r.bottom > 60; });
       wa.classList.toggle("on", scrollY > h * 0.8 && !near);
     };
     addEventListener("scroll", see, { passive: true }); see();

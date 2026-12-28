@@ -1,4 +1,4 @@
-/* The year dial on the front page, and the letter it writes.
+/* The year dial further down the front page, and the letter it writes.
    The weeks come from js/upcoming-data.js, which tools/events.py makes from
    data/events.json. Past weeks drop off by themselves. */
 (function () {
@@ -76,7 +76,9 @@
   function run() { if (!raf) raf = requestAnimationFrame(step); }
 
   var shots = $(".shots");
+  var seen = false, want = null; // no film loads before the dial is close
   function shot(name) {
+    if (!seen) { want = name; return; }
     if (Array.isArray(name)) name = name[wide.matches ? 1 : 0];
     if (shots.dataset.now === name) return; shots.dataset.now = name;
     var tag = wide.matches ? "-w" : "-t", film = name.indexOf("film/") === 0, el;
@@ -135,8 +137,10 @@
   dial.addEventListener("keydown", function (e) { var s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (s) { e.preventDefault(); next(s); } });
 
   tell({ k: 0, day: ev[0].day });
-  if (!still) { cur = ev[0].day + 46; goal = ev[0].day; } else cur = goal = ev[0].day;
-  turn(); run();
+  cur = goal = ev[0].day; turn();
+  function arrive() { if (seen) return; seen = true; if (want) shot(want); if (!still) { cur = goal + 46; run(); } }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); arrive(); } }, { rootMargin: "0px 0px -15% 0px" }).observe(year);
+  else arrive();
 
   /* ---------------------------------------------------------- the letter */
   var f = document.getElementById("letter"); if (!f) return;

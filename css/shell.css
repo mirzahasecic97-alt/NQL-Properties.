@@ -49,7 +49,7 @@
 @media(min-width:900px){.q-ftop{grid-template-columns:1.1fr 1fr}.q-cols{grid-template-columns:repeat(4,1fr)}}
 .q-trap{display:none!important}
 .q-head a:focus-visible,.q-foot a:focus-visible,.q-sheet a:focus-visible,button:focus-visible,.q-foot button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-/* Cookie question: small, at the top on phones so it never covers the dial. */
+/* Cookie question in the look of the site. */
 #nql-consent{border:0!important}
 #nql-consent button{background:#fff!important;color:#121512!important;border:1px solid #121512!important;font:400 14px/1 Lato,sans-serif!important;letter-spacing:0!important;text-transform:none!important;min-height:44px}
-@media (max-width:759px){#nql-consent{top:76px!important;bottom:auto!important;padding:14px 16px!important}}
+@media(max-width:379px){.q-bar{gap:12px;padding:0 16px}}

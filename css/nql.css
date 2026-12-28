@@ -17,7 +17,17 @@ a{color:inherit}
 .more{display:inline-block;padding:10px 0;font-size:17px;text-underline-offset:6px;text-decoration-thickness:1px}
 .more:hover{color:var(--green);text-decoration-thickness:2px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
-/* ---------- hero with the year dial ---------- */
+/* ---------- the film at the top ---------- */
+.film{position:relative;height:100svh;min-height:520px;background:#111;color:#fff;overflow:hidden;display:grid;place-items:center;text-align:center}
+.film>img,.film>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.film>video{opacity:0;transition:opacity 1s}.film>video.on{opacity:1}
+.film::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 460px 260px at center,rgba(0,0,0,.5),rgba(0,0,0,0)),linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.2) 45%,rgba(0,0,0,.5));pointer-events:none}
+.film .over{position:relative;z-index:1;padding:0 28px;max-width:640px}
+.film .mark{height:36px;width:auto;margin:0 auto 28px;display:block}
+.film h1{font:400 clamp(17px,1.5vw,20px)/1.6 var(--sans);letter-spacing:0;text-wrap:balance;margin:0 auto}
+.film .btn.clear{margin-top:30px;background:none;border:1px solid rgba(255,255,255,.75);color:#fff}
+.film .btn.clear:hover{background:#fff;color:var(--ink)}
+/* ---------- the year dial ---------- */
 .year{position:relative;height:100svh;min-height:640px;max-height:1100px;background:var(--deep);color:#fff;overflow:hidden;--cap:176px;--R:330px}
 .shots,.shots>*{position:absolute;inset:0;width:100%;height:100%}
 .shots>*{object-fit:cover;opacity:0;transition:opacity .9s}
@@ -25,8 +35,8 @@ a{color:inherit}
 @media(max-width:899px){.shots{height:calc(100% - 230px)}}
 .year::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,22,19,.5),rgba(7,22,19,0) 24%,rgba(7,39,34,0) 32%,rgba(7,39,34,.72) 58%,#072722 73%);pointer-events:none}
 .ytext{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:calc(var(--cap) + 26px)}
-.ytext h1{font-size:clamp(46px,13.4vw,64px);line-height:.98}
-.ytext h1 span{display:block}
+.ytext h2{font-size:clamp(46px,13.4vw,64px);line-height:.98}
+.ytext h2 span{display:block}
 .ytext .ev{font:400 21px/1.25 var(--serif);margin-top:16px}
 .ytext .pl{font-size:16px;line-height:1.45;margin-top:6px;color:#eef3f1;max-width:34em}
 .ytext .btn{margin-top:18px}
@@ -47,7 +57,7 @@ a{color:inherit}
 .year{--R:min(46svh,480px);--cap:0px;min-height:640px}
 .year::after{background:linear-gradient(rgba(7,22,19,.45),rgba(7,22,19,0) 22%),linear-gradient(90deg,rgba(7,22,19,.78),rgba(7,22,19,.5) 32%,rgba(7,22,19,.08) 66%)}
 .ytext{bottom:clamp(48px,9svh,96px);right:auto;max-width:min(54vw,860px)}
-.ytext h1{font-size:clamp(64px,7.4vw,124px)}
+.ytext h2{font-size:clamp(64px,7.4vw,124px)}
 .ytext .ev{font-size:28px;margin-top:28px}.ytext .pl{font-size:18px}
 .ytext .btn{margin-top:28px}
 .dial{left:auto;right:calc(-1*var(--R));margin:0;bottom:auto;top:calc(50% + 24px - var(--R));touch-action:none}
@@ -78,11 +88,10 @@ a{color:inherit}
 .ok input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--green)}
 @media(min-width:720px){.f.g2,.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}.g2>.all{grid-column:1/-1}.f.g3{grid-template-columns:repeat(3,1fr)}}
 /* ---------- pictures ---------- */
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);padding:0 var(--pad) 12px;margin-top:clamp(36px,5vw,64px);scrollbar-width:none;align-items:flex-end}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);padding:0 var(--pad) 12px;margin-top:clamp(36px,5vw,64px);scrollbar-width:none;align-items:flex-start}
 .rail::-webkit-scrollbar{display:none}
 .rail a{flex:none;scroll-snap-align:start;text-decoration:none;width:min(68vw,330px)}
-.rail a:nth-child(3n+2){width:min(58vw,270px)}.rail a:nth-child(4n){width:min(78vw,430px)}
-.rail .pic{height:clamp(380px,60svh,560px)}.rail a:nth-child(3n+2) .pic{height:clamp(300px,46svh,430px)}
+.rail .pic{height:clamp(380px,60svh,560px)}
 .rail h3{margin-top:14px}
 .rail p{font-size:16px;color:var(--soft);margin-top:4px}
 .pic{overflow:hidden;background:#dfe5e2;position:relative}
@@ -95,9 +104,10 @@ a:hover>.pic img{transform:scale(1.035)}
 .home h3{margin-top:16px}
 .home p{color:var(--soft);font-size:16px;margin-top:5px}
 .home .pr{color:var(--ink);font-size:17px}
-@media(min-width:760px){.house{grid-template-columns:repeat(12,1fr);align-items:end}
-.house.mix>:nth-child(5n+1){grid-column:1/8}.house.mix>:nth-child(5n+2){grid-column:8/13}.house.mix>:nth-child(5n+3){grid-column:1/6}.house.mix>:nth-child(5n+4){grid-column:6/13}.house.mix>:nth-child(5n+5){grid-column:2/12}
-.house.mix>:nth-child(5n+5) .pic{aspect-ratio:21/10}
+@media(min-width:760px){.house{grid-template-columns:repeat(12,1fr);align-items:start}
+/* Pictures in a row are the same size and start at the same height (Mirza, 28 Dec 2026). */
+.house.mix>*{grid-column:span 6}.house.mix>:nth-child(5n+5){grid-column:1/-1}
+.house.mix>:nth-child(5n+5) .pic{aspect-ratio:21/9}
 .house.even>*{grid-column:span 6}}
 @media(min-width:1200px){.house.even>*{grid-column:span 4}}
 .full{height:clamp(420px,82svh,880px);position:relative;overflow:hidden;background:var(--deep)}

@@ -22,12 +22,12 @@ pages = [f for f in glob.glob('*.html') if not re.match(r'(lp-|preview|trip)', f
 text = {f: open(f, encoding='utf-8').read() for f in pages}
 for f in glob.glob('js/*.js') + glob.glob('css/*.css') + ['data.js']:
     text[f] = open(f, encoding='utf-8').read()
-both = '\n'.join(text.values()).replace('video/hero.mp4', 'video/hero-small.mp4')
+both = '\n'.join(text.values())
 for f, s in text.items():
     if f.endswith('.html'):
         s = re.sub(r'\s*<script[^>]*src="[^"]*(?:consent-pixel|_vercel/insights)[^"]*"[^>]*></script>', '', s)
         s = re.sub(r'<meta name="robots"[^>]*>', '', s)
-        s = s.replace('video/hero.mp4', 'video/hero-small.mp4')
+        s = s
         s = s.replace('href="/crm"', 'href="https://www.nqlgroup.com/crm"')
         s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">\n<script src="/js/preview-note.js"></script>', 1)
     os.makedirs(os.path.dirname(os.path.join(OUT, f)) or OUT, exist_ok=True)
@@ -49,13 +49,13 @@ for u in set(re.findall(r'(?:images|gallery|video)/[^"\'`?#)<>]+?\.(?:jpe?g|png|
 def shrink(f):
     # Lighter pictures for the preview only. sips comes with macOS, convert with ImageMagick.
     if shutil.which('sips'):
-        cmd = ['sips', '-Z', '1080', '-s', 'format', 'jpeg', '-s', 'formatOptions', '55', f]
+        cmd = ['sips', '-Z', '900', '-s', 'format', 'jpeg', '-s', 'formatOptions', '45', f]
     else:
-        cmd = ['convert', f, '-resize', '1080x1080>', '-quality', '62', f]
+        cmd = ['convert', f, '-resize', '960x960>', '-quality', '62', f]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
 
 
-big = [f for f in glob.glob(OUT + '/images/**/*.jp*g', recursive=True) if os.path.getsize(f) > 90000]
+big = [f for f in glob.glob(OUT + '/images/**/*.jp*g', recursive=True) if os.path.getsize(f) > 70000]
 with ThreadPoolExecutor(4) as pool:
     list(pool.map(shrink, big))
 
