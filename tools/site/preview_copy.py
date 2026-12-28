@@ -27,7 +27,6 @@ for f, s in text.items():
     if f.endswith('.html'):
         s = re.sub(r'\s*<script[^>]*src="[^"]*(?:consent-pixel|_vercel/insights)[^"]*"[^>]*></script>', '', s)
         s = re.sub(r'<meta name="robots"[^>]*>', '', s)
-        s = s
         s = s.replace('href="/crm"', 'href="https://www.nqlgroup.com/crm"')
         s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">\n<script src="/js/preview-note.js"></script>', 1)
     os.makedirs(os.path.dirname(os.path.join(OUT, f)) or OUT, exist_ok=True)
