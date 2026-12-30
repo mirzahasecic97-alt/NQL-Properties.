@@ -103,6 +103,8 @@ for h in HOMES:
     h["pr"]=f"€{h['num']:,}" if h["num"] else "Price on request"; h["m2"]=num(h["sqm"]).strip(" ,"); h["ha"]=num(h["land"]).strip(" ,").replace("Ha","ha")
     h["url"]="/property-"+h["slug"]
 BY={h["id"]:h for h in HOMES}
+# Homes with a prospectus to download, by page name
+PROSPECTUS={"property-elegant-italian-villa-with-pool-guest-apartment":'<p style="margin-top:32px"><a class="btn" href="/docs/vasanello-prospectus-en.pdf" download>Download the prospectus</a></p><p class="soft" style="margin-top:14px;font-size:16px">Also in <a href="/docs/vasanello-prospectus-no.pdf" download>Norsk</a> and <a href="/docs/vasanello-prospectus-it.pdf" download>Italiano</a>. <a href="/vasanello">See the full sale page</a></p>'}
 def card(h,i=0,title=None):
     return f'''<a class="home" href="{h['url']}" data-i="{i}" data-region="{h['region']}" data-type="{esc(h['type'])}" data-price="{h['num'] or ''}">{pic("h-"+h["id"],h["title"]+" in "+h["town"])}<h3>{esc(title or h["title"])}</h3><p>{esc(h["town"])}, {h["region"]}</p><p class="pr">{h["pr"]}</p></a>'''
 
@@ -123,7 +125,7 @@ def homepage(h,nxt):
     body=f'''<div class="full">{pic("h-"+h["id"],h["title"],True,"",'100vw').replace('<div class="">','').replace('</div>','')}</div>
 <header class="phead" style="padding-bottom:36px"><p class="soft">{esc(h["town"])}, {h["region"]}</p><h1 style="margin-top:10px;font-size:clamp(38px,6vw,80px);max-width:15em">{esc(h["title"])}</h1></header>
 <dl class="facts">{fact("Price",h["pr"])}{fact("Bedrooms",h["beds"])}{fact("Bathrooms",h["baths"])}{fact("House",h["m2"])}{fact("Land" if "terrace" not in h["ha"] else "Outside",h["ha"])}{fact("Kind",html.unescape(h["type"]))}</dl>
-<section class="sec pair" style="align-items:start"><div class="prose">{ps}{vid}</div><div class="stick"><h3>What it has</h3><ul class="flist">{"".join(f"<li>{esc(x)}</li>" for x in feats)}</ul></div></section>
+<section class="sec pair" style="align-items:start"><div class="prose">{ps}{vid}</div><div class="stick"><h3>What it has</h3><ul class="flist">{"".join(f"<li>{esc(x)}</li>" for x in feats)}</ul>{PROSPECTUS.get(h["url"].rsplit("/",1)[-1],"")}</div></section>
 <section data-strip aria-label="Pictures"><div class="strip" tabindex="0">{gal}</div><div class="sbar"><span data-n class="soft"></span><span><button data-go="-1" aria-label="Previous picture">{L}</button><button data-go="1" aria-label="Next picture">{R}</button></span></div></section>
 <section class="sec pair" style="align-items:start"><div>{"<h2>How far to things</h2><ul class=flist>"+"".join(f"<li>{esc(a)}<span>{esc(b)}</span></li>" for a,b in near)+"</ul>" if near else f"<h2>{esc(h['town'])}, {h['region']}</h2>"}<p style="margin-top:26px"><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query={quote(h["town"].replace("near ","")+", "+h["region"]+", Italy")}" target="_blank" rel="noopener">See {esc(h["town"].replace("near ",""))} on the map</a></p></div>
 <div><h2>Ask about this house</h2><p class="lead soft">We act for you, not the seller. We tell you what the pictures do not show.</p>
